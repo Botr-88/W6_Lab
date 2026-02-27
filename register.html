@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Account</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="h-screen flex items-center justify-center bg-gradient-to-r from-purple-600 via-pink-500 to-indigo-600">
+
+    <div class="backdrop-blur-lg bg-white/20 p-8 rounded-2xl shadow-2xl w-96 border border-white/30">
+
+        <!-- Title -->
+        <h2 class="text-3xl font-bold text-white text-center mb-6">
+            Create Account ✨
+        </h2>
+
+        <!-- Register Form -->
+        <div class="space-y-4">
+
+            <div>
+                <label class="text-white">Username</label>
+                <input type="text" id="username"
+                       class="input input-bordered w-full bg-white/80"
+                       placeholder="Enter username">
+            </div>
+
+            <div>
+                <label class="text-white">Email</label>
+                <input type="email" id="email"
+                       class="input input-bordered w-full bg-white/80"
+                       placeholder="Enter email">
+            </div>
+
+            <div>
+                <label class="text-white">Password</label>
+                <input type="password" id="password"
+                       class="input input-bordered w-full bg-white/80"
+                       placeholder="Enter password">
+            </div>
+
+            <button onclick="register()"
+                    class="btn w-full bg-black text-white hover:bg-gray-800">
+                Sign Up
+            </button>
+
+            <!-- Link to Login -->
+            <p class="text-center text-white mt-4">
+                Already have an account?
+                <a href="login.html" class="underline font-bold hover:text-yellow-300">
+                    Login here
+                </a>
+            </p>
+        </div>
+
+        <!-- Registered Users Display -->
+        <div id="userList" class="mt-6 text-white"></div>
+
+    </div>
+
+<script>
+    function register() {
+        let username = document.getElementById("username").value.trim();
+        let email = document.getElementById("email").value.trim();
+        let password = document.getElementById("password").value.trim();
+
+        if (!username || !email || !password) {
+            alert("Please fill all fields!");
+            return;
+        }
+
+        let users = JSON.parse(localStorage.getItem("users")) || [];
+
+        // Prevent duplicate username
+        if (users.some(user => user.username === username)) {
+            alert("Username already exists!");
+            return;
+        }
+
+        users.push({ username, email, password });
+        localStorage.setItem("users", JSON.stringify(users));
+
+        alert("Account created successfully! 🎉");
+
+        displayUsers();
+    }
+
+    function displayUsers() {
+        let users = JSON.parse(localStorage.getItem("users")) || [];
+        let userList = document.getElementById("userList");
+
+        userList.innerHTML = "<h3 class='font-bold mb-2'>Registered Users:</h3>";
+
+        users.forEach(user => {
+            userList.innerHTML += `
+                <div class="bg-white/20 p-3 rounded-lg mb-2">
+                    👤 ${user.username} <br>
+                    📧 ${user.email}
+                </div>
+            `;
+        });
+    }
+
+    window.onload = displayUsers;
+</script>
+
+</body>
+</html>
